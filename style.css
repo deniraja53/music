@@ -1,0 +1,386 @@
+/* style.css */
+
+/* --- Variabel dan Reset Dasar --- */
+:root {
+  --bg-color: #1b0136;
+  --card-bg: #4d0c3b;
+  --border-color: #2c1a4e;
+  --text-color: #ffffff;
+  --text-faded: #251a3a;
+  --highlight-color: #ff44ba;
+  --neon-color: #ff179a; /* Warna neon terang (Magenta) */
+  --padding-base: 25px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: sans-serif;
+  padding: var(--padding-base);
+  min-height: 100vh;
+}
+
+/* --- Pengaturan Layout Utama (Flexbox) --- */
+.layout-container {
+  display: flex;
+  gap: 20px;
+  height: calc(100vh - 50px);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.column {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: var(--padding-base);
+  display: flex;
+  flex-direction: column;
+
+  /* Terapkan Efek Neon/Elektro untuk Kolom Kiri (Animasi) */
+  animation: neon-pulse 3s infinite alternate;
+}
+
+/* Penentuan Lebar Kolom */
+.now-playing {
+  flex: 0 0 35%;
+}
+
+/* --- Kolom Playlist (Background Dinamis & Neon Statis) --- */
+.column.playlist {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 1.5s ease;
+  position: relative;
+  overflow: hidden;
+
+  /* Perbaikan Neon: Matikan animasi bawaan dan terapkan bayangan statis */
+  animation: none;
+  box-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color),
+    0 0 20px var(--neon-color) inset;
+
+  /* Hapus padding kolom agar gambar memenuhi penuh */
+  padding: 0;
+}
+
+/* Overlay gelap di atas background gambar playlist */
+.column.playlist::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6); /* Lapisan kegelapan */
+  z-index: 1;
+}
+
+/* --- Gaya Konten Umum --- */
+.column h2 {
+  font-size: 1.4em;
+  margin-bottom: 20px;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.content-box {
+  flex-grow: 1;
+  background-color: #1a0f35;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 450px;
+}
+
+/* KOREKSI: Konten Playlist harus transparan total */
+.playlist .content-box {
+  background-color: transparent;
+  position: relative;
+  z-index: 2;
+  padding: 0;
+}
+
+.top-section {
+  flex-grow: 1;
+}
+
+.progress-controls-section {
+  flex-shrink: 0;
+  padding-bottom: 0;
+  padding-top: 15px;
+}
+
+.section-title {
+  color: var(--text-faded);
+  font-size: 0.9em;
+  margin-bottom: 10px;
+  font-weight: 600;
+  padding-left: 5px;
+}
+
+/* --- Gaya Kolom Now Playing (Kiri) --- */
+.music-info {
+  text-align: left;
+  padding: 20px 0;
+}
+.music-info .cover-art,
+.music-info .song-title,
+.music-info .artist-name {
+  text-align: center;
+}
+
+.cover-art {
+  width: 180px;
+  height: 180px;
+  background-color: #3f2a68;
+  border-radius: 10px;
+  margin: 0 auto 15px auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-name {
+  color: var(--text-faded);
+  font-size: 1em;
+  margin-top: 5px;
+}
+
+/* --- Gaya Video Visualizer --- */
+.visualizer-container {
+  margin-top: 15px; /* Sesuaikan jarak dari music-info di atasnya */
+  margin-bottom: 25px; /* Tambahkan sedikit jarak ke progress bar di bawahnya */
+  padding: 10px 0;
+  text-align: center;
+  height: 180px;
+}
+
+#video-visualizer {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin: 10px auto 0;
+}
+
+/* --- Gaya Daftar Lagu (Di dalam Kolom Playlist - Transparan Bawah) --- */
+.song-list {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  list-style: none;
+  padding: 15px;
+  border-radius: 8px;
+
+  /* Background semi-transparan */
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 3;
+}
+
+.song-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 1em;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+  color: var(--text-color);
+}
+
+.song-list li.playing {
+  background-color: var(--highlight-color);
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.song-list li:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Progress Bar dan Kontrol --- */
+
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.time-current,
+.time-duration {
+  font-size: 0.85em;
+  color: var(--text-faded);
+  width: 35px;
+  text-align: center;
+}
+
+.progress-bar-track {
+  flex-grow: 1;
+  height: 6px;
+  background-color: #2c1a4e;
+  border-radius: 3px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--highlight-color);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.control-btn {
+  color: transparent;
+  font-size: 0;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background-color: #f63b99;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 5px 0 #70113b, 0 0 10px rgba(59, 130, 246, 0.5);
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  margin: 0 10px;
+}
+
+.control-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #1e40af, 0 0 5px rgba(59, 130, 246, 0.5);
+}
+
+.control-btn:hover {
+  background-color: #60a5fa;
+  transform: none;
+}
+
+.icon-prev,
+.icon-play-pause,
+.icon-next {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: "Material Symbols Outlined", sans-serif;
+  font-size: 30px;
+  line-height: 60px;
+  color: white;
+  text-align: center;
+}
+
+.icon-prev::before {
+  content: "skip_previous";
+}
+
+.icon-next::before {
+  content: "skip_next";
+}
+
+.icon-play-pause::before {
+  content: "pause";
+  font-size: 40px;
+}
+
+.play-pause-btn:not(.playing) .icon-play-pause::before {
+  content: "play_arrow";
+}
+
+/* --- Keyframes Animasi Elektro Neon --- */
+@keyframes neon-pulse {
+  0% {
+    box-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color),
+      0 0 20px var(--neon-color) inset;
+  }
+  50% {
+    box-shadow: 0 0 10px var(--neon-color), 0 0 25px var(--neon-color),
+      0 0 40px var(--neon-color) inset;
+  }
+  100% {
+    box-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color),
+      0 0 20px var(--neon-color) inset;
+  }
+}
+
+/* --- Media Queries untuk Responsivitas --- */
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .layout-container {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+  }
+
+  .column {
+    flex: 1 1 100%;
+    padding: 20px;
+  }
+
+  .now-playing,
+  .playlist {
+    flex-basis: auto;
+  }
+
+  .cover-art {
+    width: 150px;
+    height: 150px;
+  }
+
+  .visualizer-container {
+    height: 120px;
+    margin-top: 30px;
+  }
+
+  #video-visualizer {
+    height: 200px;
+  }
+
+  .column h2 {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+  }
+
+  /* Perbaikan Posisi Mobile */
+  .song-list {
+    position: static;
+    margin-top: 20px;
+    background-color: #1a0f35;
+    padding: 15px;
+  }
+
+  .song-list li {
+    font-size: 0.95em;
+  }
+}
